@@ -363,9 +363,7 @@ python demo/omr_engine_demo.py caminho/para/folha.png
 
 ---
 
-## 👨‍💻 Equipe, Origem & Direitos
+## 👨‍💻 Origem & Portfólio
 
-Projeto concebido no **CEFET-MG (Campus Varginha)** e mantido em evolução contínua pós-formatura como produto ativo.
-* **Equipe Ativa:** Arthur Machado, João Vitor e Kalleb.
+Projeto concebido no **CEFET-MG (Campus Varginha)** e mantido em evolução contínua como produto ativo.
 * **Foco deste Portfólio (`ArthurMachado1`):** Engenharia de Software Full-Stack (Laravel/Livewire/Filament), Modelagem Relacional & RLS (PostgreSQL/Supabase), Fluxos de Autenticação/Verificação por E-mail, Microsserviço de Push Notifications e Visão Computacional (OMR).
-* **Licença:** [MIT](LICENSE)
