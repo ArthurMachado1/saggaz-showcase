@@ -1,161 +1,254 @@
 # 🎓 SAGGAZ — Automated Assessment & Computer Vision Grading Platform
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
-  <img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/OpenCV-Computer_Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV" />
-  <img src="https://img.shields.io/badge/React_Native-Expo_SDK_57-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo" />
-  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Docker-Production_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/AWS-EC2_Cloudflare-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white" alt="AWS" />
+  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/PHP-8.4_Nginx_FPM-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.4 + Nginx/PHP-FPM" />
+  <img src="https://img.shields.io/badge/Python-OpenCV_ReportLab-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python OpenCV ReportLab" />
+  <img src="https://img.shields.io/badge/React_Native-Expo_SDK_57-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo SDK 57" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16%2F17_RLS-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL + RLS" />
+  <img src="https://img.shields.io/badge/Playwright-E2E_Tested-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright E2E" />
+  <img src="https://img.shields.io/badge/AWS_EC2-Cloudflare_Zero_Trust-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white" alt="AWS EC2 + Cloudflare" />
+</p>
+
+<h3 align="center">A prova sai do papel. A nota chega no celular.</h3>
+
+<p align="center">
+  <a href="https://saggaz.app"><strong>🌐 Acessar o SAGGAZ em Produção</strong></a> &nbsp;·&nbsp;
+  <a href="#-3-engenharia-em-produção-performance-segurança--resiliência"><strong>⚡ Benchmarks & Hardening</strong></a> &nbsp;·&nbsp;
+  <a href="#-4-pirâmide-de-qualidade--testes-automatizados"><strong>🧪 Suíte de Testes</strong></a> &nbsp;·&nbsp;
+  <a href="#-6-documentação-da-api-restful"><strong>📡 API REST</strong></a>
+</p>
+
+> **Sobre este repositório:** os repositórios principais do SAGGAZ (`Saggaz`, `TelaAlunoSaggaz` e `saggaz-notification-service`) são privados. Este repositório é a **vitrine pública de engenharia e portfólio**, documentando a arquitetura real de produção, decisões de design, métricas de performance, endurecimento de segurança e uma demonstração executável do motor OMR.
+
+<p align="center">
+  <img src="docs/assets/dashboard.png" alt="Dashboard do professor no SAGGAZ mostrando média geral, evolução das notas por avaliação, filtros por turma e indicadores de pendência" width="960" />
 </p>
 
 ---
 
-## 📌 1. Visão Geral e Problema Resolvido
+## 📌 1. Visão Geral & Produto em Ação
 
-A correção de avaliações escolares e simulados em larga escala enfrenta três gargalos críticos nas instituições de ensino:
-1. **Custo temporal e sobrecarga docente:** Professores despendem dezenas de horas corrigindo manualmente centenas de folhas de prova, gerando atraso na entrega de feedbacks pedagógicos.
-2. **Fragilidade operacional e fraudes:** Provas com ordem idêntica de questões facilitam a cópia entre estudantes, enquanto a transcrição manual de notas é suscetível a erros de digitação.
-3. **Falta de visibilidade analítica em tempo real:** A ausência de consolidação imediata de dados impede a coordenação pedagógica de detectar lacunas de aprendizagem antes do término do bimestre.
+A correção de avaliações escolares e simulados em larga escala enfrenta três gargalos críticos:
+1. **Sobrecarga docente:** professores gastam horas corrigindo centenas de cartões-resposta manualmente, atrasando o retorno pedagógico.
+2. **Fragilidade operacional e cola:** provas idênticas facilitam cópia entre alunos e a digitação manual de notas gera erros.
+3. **Baixa visibilidade analítica:** sem consolidação imediata, lacunas de aprendizagem só aparecem no fim do bimestre.
 
 ### 💡 A Solução SAGGAZ
-O **SAGGAZ** é uma plataforma ponta a ponta desenvolvida no Laboratório de Projeto Aplicado (CEFET-MG) que digitaliza e automatiza todo o ciclo avaliativo:
-* **Banco de 2.757 Questões Oficiais:** Integração completa com histórico do ENEM e suporte a questões autorais com mídias em storage S3.
-* **Geração Inteligente com Embaralhamento Idempotente:** Produção automatizada de cadernos de prova em PDF (ReportLab) com permutações de itens e QR Codes únicos por aluno.
-* **Pipeline de Visão Computacional (OMR & QR):** Correção em **< 2 segundos por folha** via smartphone ou scanner, utilizando algoritmos de processamento de imagem (OpenCV, Otsu Thresholding, retificação de perspectiva via marcadores fiduciais e extração de densidade de preenchimento).
-* **Distribuição Assíncrona de Resultados:** Notificações instantâneas via Push (Expo Push SDK / FCM) e portal analítico com métricas de turma e proficiência.
+Concebido no Laboratório de Projeto Aplicado (**CEFET-MG — Campus Varginha**) e hoje mantido em **evolução contínua como produto ativo** em [saggaz.app](https://saggaz.app), o SAGGAZ automatiza todo o ciclo avaliativo:
+
+<table>
+<tr>
+<td width="50%" valign="middle">
+
+#### 📚 Banco Oficial do ENEM & Escolas do INEP
+Mais de **2.600 questões oficiais do ENEM (2009–2023)** com mídia em AWS S3, busca por enunciado, filtros por área e ano, criação de questões autorais e **reordenação por arraste** com pré-visualização. Cadastro de turmas integrado ao **catálogo de escolas do INEP** em cascata (`Estado → Cidade → Escola`).
+
+</td>
+<td width="50%">
+  <img src="docs/assets/banco-de-questoes.png" alt="Criação de avaliação com banco de questões do ENEM e reordenação por arraste" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+#### 📄 Provas Embaralhadas em PDF com QR Code
+Geração automatizada em Python (**ReportLab**) de uma versão exclusiva por aluno — embaralhando questões e alternativas de forma idempotente, evitando corte de questões entre páginas e imprimindo cabeçalho personalizado, **QR Code único** e cartão-resposta.
+
+</td>
+<td width="50%">
+  <img src="docs/assets/pdf.png" alt="Cabeçalho de prova em PDF com nome do aluno, versão, QR Code e cartão-resposta" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+#### 📱 App Mobile do Aluno (Expo SDK 57)
+Aplicativo em **React Native + Expo SDK 57** (`v2.6.0`) com login via **Supabase Auth**, confirmação de e-mail por código de 6 dígitos, câmera para leitura do QR Code/cartão-resposta, evolução de notas, reentrada em turma por código, troca de senha e exclusão definitiva de conta.
+
+</td>
+<td width="50%">
+  <img src="docs/assets/app-do-aluno.png" alt="App do aluno com atalho para leitura de QR Code e gráfico de evolução das notas" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+#### ✅ Revisão Assistida de OMR & Push Notifications
+O motor de Visão Computacional corrige a folha automaticamente e **sinaliza dupla marcação ou bolha dúbia** para revisão manual do professor. Quando o professor aciona **Liberar resultados**, o microsserviço de notificações dispara push para a turma inteira.
+
+</td>
+<td width="50%">
+  <img src="docs/assets/notas.png" alt="Tela de notas por aluno com alerta de revisão óptica e botão de liberar resultados" width="100%" />
+</td>
+</tr>
+</table>
 
 ---
 
-## 🏛️ 2. Arquitetura do Sistema
+## 🏛️ 2. Arquitetura de Produção
 
-A arquitetura consolidada do SAGGAZ combina um **monólito modular de alto desempenho** para as regras de negócio e dashboards com **workers especializados de inferência e notificações assíncronas**, operando sob um banco relacional estritamente tipado.
+A plataforma combina um **monólito modular de alto desempenho** em Laravel 13 (servido por **Nginx + PHP-FPM**) com workers isolados de Visão Computacional/PDF em Python e um microsserviço assíncrono de push em Node.js/Fastify, operando sobre PostgreSQL com **19 entidades tipadas em português, UUIDv4 e Row Level Security (RLS)**.
 
-### 📐 Diagrama Arquitetural de Alto Nível
+### 📐 Diagrama Arquitetural Atual
 
 ```mermaid
 flowchart TD
     subgraph Clientes ["📱 Clientes & Superfícies"]
         App["App Mobile do Aluno\n(React Native / Expo SDK 57)"]
-        WebAdmin["Painel Administrativo\n(Filament v5 / Livewire)"]
-        WebTeacher["Área do Professor\n(Blade / Livewire v4)"]
+        WebAdmin["Painel Administrativo\n(Filament v5 / Livewire v4)"]
+        WebTeacher["Área do Professor & Landing\n(Blade / Livewire v4)"]
     end
 
-    subgraph Gateway ["🛡️ Rede & Autenticação"]
-        CF["Cloudflare Tunnel\n(HTTPS / Proxy Reverso)"]
-        SupaAuth["Supabase Auth Service\n(JWT / JWKS ES256)"]
+    subgraph Borda ["🛡️ Borda, Identidade & E-mail"]
+        CF["Cloudflare Zero Trust Tunnel\n(WAF + HTTPS + Turnstile)"]
+        SupaAuth["Supabase Auth\n(JWT / JWKS ES256 + OTP 6 dígitos)"]
+        Resend["Resend SMTP / API\n(SPF + DKIM + DMARC 10/10)"]
     end
 
-    subgraph CoreBackend ["⚡ Núcleo da Aplicação (EC2 Docker Container)"]
-        Laravel["API Core & Regras de Negócio\n(Laravel 13.x / PHP 8.4)"]
-        
-        subgraph VisionWorker ["👁️ Pipeline de Visão Computacional"]
-            LeitorOMR["Python OMR Engine\n(OpenCV / NumPy / QR Decoder)"]
-            Fiducial["Retificação de Perspectiva 4-Pontos\n& Otsu Binarization"]
-            LeitorOMR --> Fiducial
+    subgraph EC2 ["⚡ AWS EC2 — Docker Compose"]
+        subgraph AppContainer ["Container app (Nginx + PHP-FPM + Supervisor)"]
+            Nginx["Nginx + PHP-FPM\n(5 workers static + OPcache)"]
+            Laravel["Core Laravel 13 / PHP 8.4\n(Regras de Negócio & API REST)"]
+            Nginx --> Laravel
         end
 
-        Laravel -->|"Execução isolada (Process CLI)"| VisionWorker
-    end
+        subgraph PythonWorkers ["👁️ Workers Python (Process CLI Isolado)"]
+            LeitorOMR["OMR Engine\n(OpenCV / NumPy / QR Decoder)"]
+            GeradorPDF["Gerador de Provas PDF\n(ReportLab / Embaralhamento)"]
+        end
 
-    subgraph AsyncServices ["🔔 Microsserviço de Mensageria & Push"]
         PushService["saggaz-notification-service\n(Node.js / Fastify / TypeScript)"]
+
+        Laravel -->|"Execução isolada"| LeitorOMR
+        Laravel -->|"Execução isolada"| GeradorPDF
+        Laravel -->|"POST /eventos (X-SAGGAZ-SECRET)"| PushService
+    end
+
+    subgraph Dados ["💾 Persistência, Mídia & Entrega"]
+        PG[("PostgreSQL 16/17 — Supabase\n(19 Tabelas / UUIDv4 / RLS)")]
+        S3["AWS S3\n(Mídias de Questões do ENEM)"]
         ExpoPush["Expo Push API / FCM"]
-        PushService --> ExpoPush
     end
 
-    subgraph DataStorage ["💾 Persistência de Dados & Mídia"]
-        PG[("PostgreSQL 16\n(18 Tabelas / UUIDs / RLS)")]
-        S3["AWS S3 Bucket\n(Imagens de Questões do ENEM)"]
-    end
-
-    %% Conexões
-    Clients --> CF
-    CF --> Laravel
+    App --> CF
+    WebAdmin --> CF
+    WebTeacher --> CF
+    CF --> Nginx
     App --> SupaAuth
     Laravel --> SupaAuth
+    Laravel --> Resend
     Laravel --> PG
     Laravel --> S3
-    Laravel -->|"HTTP POST /eventos (X-SAGGAZ-SECRET)"| PushService
     PushService --> PG
+    PushService --> ExpoPush
     ExpoPush -->|"Push Notifications"| App
 ```
 
-### 🧠 Destaques de Engenharia & Decisão de Design (ADR)
-* **Consolidação em Monólito Modular:** Inicialmente concebido com microserviços poliglotas e RabbitMQ, o projeto passou por uma refatoração orientada a métricas (ADR 2026-06), eliminando sobrecarga desnecessária de rede e latência.
-* **Modelo de Dados com PK Compartilhada:** Herança relacional pura onde `admin`, `professor` e `aluno` compartilham o identificador `usuario_id` com a entidade raiz `usuario`. Todas as chaves primárias utilizam **UUIDv4**.
-* **Zero Downtime & Segurança de Borda:** Tráfego de borda canalizado via **Cloudflare Zero Trust Tunnel**, eliminando necessidade de portas abertas na AWS EC2.
+### 🧠 Decisões Arquiteturais (ADRs)
+* **Monólito Modular sobre Microsserviços (ADR 2026-06):** A arquitetura inicial com microsserviços e RabbitMQ foi consolidada em um monólito Laravel 13, eliminando latência de rede e complexidade operacional sem perder isolamento dos workers Python e do serviço de push.
+* **Herança por PK Compartilhada (ADR 2026-07):** `admin`, `professor` e `aluno` compartilham a chave primária `usuario_id` (UUIDv4) com `usuario`, eliminando ambiguidades de identidade.
+* **Remoção Preservando Histórico:** Desvincular um aluno da turma torna `aluno.turma_id` nulo sem apagar avaliações anteriores; o aluno pode reentrar em uma nova turma via código pelo app.
+* **Zero Portas Expostas na EC2:** Todo o tráfego público entra exclusivamente pelo **Cloudflare Tunnel**, com `trustProxies` restrito para impedir forjamento de host/porta.
 
 ---
 
-## 🔬 3. Pipeline de Visão Computacional (OMR & Leitura Óptica)
+## ⚡ 3. Engenharia em Produção: Performance, Segurança & Resiliência
 
-O motor de visão computacional em Python/OpenCV (`scripts/omr/leitor_omr.py`) opera em 5 estágios rigorosos para garantir precisão superior a 99,8% mesmo sob iluminação adversa e capturas inclinadas:
+Entre novembro e dezembro de 2026, o SAGGAZ passou por uma rodada intensa de endurecimento baseada em **tráfego e incidentes reais de produção**.
+
+### 🚀 Migração de Runtime: `artisan serve` → Nginx + PHP-FPM
+O contêiner `app` deixou de usar o servidor single-thread `php artisan serve` e passou a rodar **Nginx + PHP-FPM** (`5` workers `pm=static`, OPcache habilitado e gerenciado por Supervisor), com limpeza automática de views Blade compiladas no `entrypoint.sh` a cada deploy:
+
+| Cenário Medido | `artisan serve` | Nginx + PHP-FPM | Ganho |
+| :--- | :---: | :---: | :---: |
+| **10 requisições simultâneas (p50)** | `295 ms` | **`41 ms`** | **~7,2× mais rápido** |
+| **Login durante geração de PDF** | `13,5 s` | **`50 ms`** | **~270× mais rápido** |
+
+### 🛡️ Hardening & Defesa contra Abuso Real
+* **Mitigação de Bot/Spam (~3.500 POSTs/dia):** Após detectar um bot disparando requisições contra o cadastro para abusar do domínio de e-mail, foram implementadas camadas combinadas:
+  - **Cloudflare Turnstile** no cadastro e na recuperação de senha com validação server-side estrita de `action` e `hostname` (fail-closed quando indisponível).
+  - **Rate limiters dedicados por ação e recurso:** `professor-login` (por conta + teto por IP, com página `429` amigável), `professor-envio-codigo`, `professor-codigo`, `omr` (`6 req/min` por usuário), `pdf` (`10 req/min` por usuário) e `app-aluno`.
+  - **Regra `NomePessoa` e sanitização de e-mail:** bloqueia URLs, HTML e dígitos no cadastro/perfil e fixa a saudação do e-mail de verificação.
+  - **Proteção contra envio duplo e interrompido:** deduplicação server-side (`EnvioUnico`) e recuperação de botão no front-end caso o envio seja abortado no meio.
+* **Proteção contra Bomba de Descompressão no OMR:** Antes de invocar o OpenCV, o backend valida o cabeçalho da imagem (`getimagesize`) e rejeita arquivos ilegíveis ou acima de **50 MP** com `422` — impedindo que um PNG de poucos KB estoure os ~900 MB de RAM da instância EC2.
+* **Verificação de E-mail & RLS:** Fluxo próprio de cadastro e "Esqueci minha senha" via tabela `codigo_verificacao` (código de 6 dígitos com hash, validade de 15 min, validação e consumo atômicos, **RLS habilitado e auditado via `verificar_policies.py`**) e envio via **Resend** (`mail.saggaz.app`, nota **10/10** no Mail-Tester com SPF, DKIM e DMARC).
+* **Blindagem de Painel, Proxy e Seeder:**
+  - `trustProxies` descarta `X-Forwarded-Host`, `X-Forwarded-Prefix` e `X-Forwarded-Port` para impedir envenenamento de URLs geradas.
+  - Remoção de `DeleteBulkAction` em recursos críticos do Filament (evitando exclusão em cascata acidental de matrículas e notas) e policies somente-leitura (`Auditoria`, `Correcao`, `Metrica`).
+  - `DemoSeeder` bloqueado para executar apenas em banco local (`db`/`localhost`/`127.0.0.1`), incluindo inspeção de `DB_URL`.
+
+### 🔄 CI/CD Observável com Rollback
+* **CI (GitHub Actions):** Publicação de imagem no **GHCR** condicionada a PR aprovado e suíte de testes verde.
+* **CD na EC2 (`deploy-auto.sh`):** Atualização automatizada com healthcheck, rollback em caso de falha e **alertas por e-mail via API do Resend** (deploy concluído, rollback ou trava por migration), mantendo diagnósticos restritos a arquivos `600` no host sem vazar logs sensíveis.
+
+---
+
+## 🧪 4. Pirâmide de Qualidade & Testes Automatizados
+
+O ecossistema mantém cobertura automatizada em múltiplas camadas:
+
+| Camada | Ferramenta | Escopo Coberto |
+| :--- | :--- | :--- |
+| **Backend Feature & Unit** | PHPUnit 12 | **49 arquivos de teste** (`tests/Feature` + `tests/Unit`): regras de negócio, OMR, bomba de 50 MP, Turnstile, rate limiters, host/porta forjados, `DeleteBulkAction`, envio duplo, recuperação/verificação por e-mail, RLS e API mobile. |
+| **E2E Web (Desktop & Mobile)** | **Playwright** | **6 specs** (`cadastro`, `login`, `turma`, `prova`, `nota`, `envio-interrompido`) em Chromium **`1280 px`** e **`390 px` com toque**, rodando contra a **imagem Docker de produção** + PostgreSQL em memória + **Mailpit** descartável. |
+| **Visão Computacional & PDF** | `pytest` | **6 arquivos de teste** validando leitura OMR, geração do cartão-resposta, formatação de enunciados ENEM/autorais e paginação sem corte. |
+| **Regressão de Container** | Shell (`tests/docker/views-antigas.sh`) | Garante limpeza de views Blade compiladas em cache ao subir nova imagem Docker. |
+| **App Mobile (`TelaAlunoSaggaz`)** | Jest + `jest-expo` | **9 suítes de teste** cobrindo autenticação Supabase, confirmação por código de 6 dígitos, parser de QR Code, envio de respostas, ajustes e gerenciamento de conta. |
+
+---
+
+## 🔬 5. Pipeline de Visão Computacional (OMR & Leitura Óptica)
+
+O motor em Python/OpenCV (`scripts/omr/leitor_omr.py`) opera em 6 estágios para lidar com fotos tiradas em smartphones sob inclinação e iluminação variada:
 
 ```mermaid
 flowchart LR
-    Foto["📷 Foto da Folha\n(Mobile / Scanner)"] --> QR["🔍 Decodificação QR\n(0°, 90°, 180°, 270°)"]
+    Foto["📷 Foto da Folha\n(Mobile / Scanner)"] --> Guard["🛡️ Checagem de Cabeçalho\n(<= 50 MP / Anti-Bomb)"]
+    Guard --> QR["🔍 Decodificação QR\n(0°, 90°, 180°, 270°)"]
     QR --> Otsu["🔲 Binarização de Otsu\n& Filtro de Contornos"]
-    Otsu --> Fiducial["📐 Localização dos 4\nMarcadores Fiduciais"]
-    Fiducial --> Warp["🔄 Retificação de Perspectiva\n(cv2.warpPerspective)"]
-    Warp --> Bubble["📊 Amostragem de Densidade\n(Matriz de Preenchimento)"]
-    Bubble --> JSON["📝 Payload JSON Estruturado\n(Gabarito Extraído)"]
+    Otsu --> Fiducial["📐 4 Marcadores Fiduciais\n(AR 0.75–1.25)"]
+    Fiducial --> Warp["🔄 Retificação de Perspectiva\n(1654 × 2339 px — A4)"]
+    Warp --> Bubble["📊 Densidade das Bolhas\n(Sinaliza Dupla Marcação)"]
+    Bubble --> JSON["📝 Payload JSON\n(Gabarito + Revisões)"]
 ```
 
-1. **Decodificação de QR Code Multi-Ângulo:** Tenta localizar o identificador da prova na orientação natural; se falhar, aplica rotações automáticas (90°, 180°, 270°) e downscaling dinâmico caso a imagem exceda 2000px.
-2. **Localização de Marcadores Fiduciais:** Identifica os 4 quadrados fiduciais de canto calibrados por razão de aspecto ($0.75 \le \text{AR} \le 1.25$) e área percentual da folha A4.
-3. **Transformação de Perspectiva Afim:** Calcula a matriz de homografia e projeta a folha em dimensões estritas de $1654 \times 2339\text{ px}$ (formato A4 a 150 DPI), anulando distorções de lente.
-4. **Extração de Bolhas (OMR):** Percorre a grade de respostas calculando o índice de pixels pretos (fill ratio) em relação à área total de cada alternativa, descartando ruídos e marcas duplas.
+1. **Validação Pré-Decodificação:** Confere o cabeçalho do arquivo antes de abrir os pixels na memória, bloqueando imagens corrompidas ou acima de 50 MP.
+2. **QR Code Multi-Ângulo:** Tenta decodificar o token da `versao_prova` em 0°, 90°, 180° e 270°, com downscaling adaptativo acima de 2000 px.
+3. **Marcadores Fiduciais:** Binarização de Otsu + filtragem geométrica (4 vértices convexos, razão de aspecto entre `0,75` e `1,25`, área proporcional à folha A4).
+4. **Transformação de Perspectiva:** Matriz de homografia (`cv2.warpPerspective`) projetando o cartão em `1654 × 2339 px` (A4 a 150 DPI).
+5. **Extração OMR & Sinalização:** Mede a densidade de preenchimento por bolha e marca questões com dupla marcação ou leitura incerta para revisão humana no painel do professor.
 
 ---
 
-## 🖥️ 4. Fluxos de Uso & Telas da Aplicação
+## 📡 6. Documentação da API RESTful
 
-### 1️⃣ Fluxo de Envio e Correção de Gabarito
-1. O aluno abre o aplicativo móvel (`TelaAlunoSaggaz`) e posiciona a câmera sobre a folha de prova.
-2. A aplicação faz o upload multipart da foto para `POST /api/correcao/omr` (ou via token previamente lido em `POST /api/correcao/{token}/omr`).
-3. O backend executa o pipeline de Visão Computacional, confere a titularidade da versão (`versao_prova.aluno_id == aluno.usuario_id`) e calcula a pontuação.
-4. Se o professor já tiver liberado os resultados (`resultados_liberados_em != null`), o aluno recebe o espelho completo com acertos e erros instantaneamente; caso contrário, a avaliação entra em estado `aguardando_liberacao`.
+Todas as rotas do app mobile exigem JWT válido do Supabase Auth (`auth.supabase`) e passam por rate limiting (`throttle:app-aluno`):
 
-### 2️⃣ Fluxo de Autenticação & Autorização
-* **Painel Administrativo (`/admin`):** Guard `web` do Laravel com checagem estrita de papel (`role = 'admin'`) em `Usuario::canAccessPanel()`.
-* **Portal do Professor (`/professor`):** Middleware `EnsureProfessorAprovado` com verificação de vínculo institucional e turmas ativas.
-* **App Mobile (`saggaz-aluno`):** Autenticação federada com **Supabase Auth** (`claims.sub` mapeado de forma idempotente para `aluno.usuario_id`), protegida por assinatura JWKS ES256 assimétrica.
-
-### 3️⃣ Painéis & Dashboards
-* Gestão macro das 18 entidades do schema acadêmico via Filament v5.
-* Busca facetada por questões do ENEM filtrando por disciplina, ano e competências.
-* Controle de liberação de notas com disparo assíncrono para a turma toda via Fastify Push Service.
-
----
-
-## 📡 5. Documentação da API RESTful
-
-Todas as rotas móveis exigem o cabeçalho de autenticação JWT e são limitadas por rate-limiting:
 ```http
 Authorization: Bearer <supabase_access_token>
 Content-Type: application/json
 ```
 
+### Resumo de Endpoints
+
+| Método & Rota | Proteção Extra | Descrição |
+| :--- | :--- | :--- |
+| `POST /api/correcao/omr` | `throttle:omr` (6/min) | Leitura óptica direta pela foto (QR extraído da imagem) |
+| `POST /api/correcao/{token}/omr` | `throttle:omr` (6/min) | Leitura óptica vinculada a um token previamente lido |
+| `GET /api/correcao/{token}` | `auth.supabase` | Retorna questões (se pendente) ou espelho/status da prova |
+| `POST /api/correcao/{token}` | `auth.supabase` | Submissão manual de respostas pelo app (`409` se já respondida) |
+| `GET /api/aluno/provas` | `auth.supabase` | Histórico consolidado de avaliações do aluno |
+| `POST /api/aluno/turma` | `auth.supabase` | Entrada/reentrada em turma via código (`409` se já vinculado) |
+| `DELETE /api/aluno/conta` | `auth.supabase` | Exclusão definitiva da conta, dispositivos push e `auth.users` |
+| `POST /eventos` *(interno)* | `X-SAGGAZ-SECRET` | Disparo de push notifications via `saggaz-notification-service` |
+
 ---
 
-### `POST /api/correcao/omr`
-Realiza a leitura óptica e correção direta de uma folha de respostas via arquivo de imagem ou string base64.
+### `POST /api/correcao/omr` e `POST /api/correcao/{token}/omr`
+Realiza a leitura óptica e correção da folha via upload multipart (`foto`, máx. 15 MB) ou JSON (`foto_base64`, máx. 20 MB), com rejeição automática acima de **50 MP**.
 
-**Headers:**
-* `Authorization: Bearer <token>`
-* `Content-Type: multipart/form-data` (para arquivo) ou `application/json` (para base64)
-
-**Body Parameters (Multipart ou JSON):**
-| Campo | Tipo | Obrigatório | Descrição |
-| :--- | :--- | :--- | :--- |
-| `foto` | `File` | Opcional* | Arquivo de imagem (`jpg`, `jpeg`, `png`, `webp`, máx: 15MB). |
-| `foto_base64` | `String` | Opcional* | Representação Base64 da imagem da folha (máx: 20MB). |
-
-*\* Pelo menos um dos dois deve ser fornecido.*
-
-#### Exemplo de Resposta de Sucesso (`200 OK` - Notas já liberadas)
+#### Resposta (`200 OK` — Notas Liberadas)
 ```json
 {
   "sucesso": true,
@@ -174,7 +267,7 @@ Realiza a leitura óptica e correção direta de uma folha de respostas via arqu
 }
 ```
 
-#### Exemplo de Resposta (`200 OK` - Aguardando Liberação do Professor)
+#### Resposta (`200 OK` — Aguardando Liberação do Professor)
 ```json
 {
   "sucesso": true,
@@ -184,89 +277,47 @@ Realiza a leitura óptica e correção direta de uma folha de respostas via arqu
 }
 ```
 
-#### Erros Comuns
-| Código HTTP | Motivo | Exemplo de Retorno |
-| :--- | :--- | :--- |
-| `403 Forbidden` | Folha pertence a outro aluno. | `{"message": "Esta versão de prova não pertence ao seu usuário."}` |
-| `422 Unprocessable` | Marcadores não legíveis ou QR ilegível. | `{"message": "Não foi possível ler o QR Code ou as marcações da folha. Certifique-se de que a foto está nítida."}` |
+#### Códigos de Erro Comuns
+| HTTP | Cenário |
+| :---: | :--- |
+| `403` | Versão da prova pertence a outro aluno (`versao_prova.aluno_id != aluno.usuario_id`). |
+| `409` | Avaliação já respondida ou aluno já vinculado a uma turma (`POST /api/aluno/turma`). |
+| `422` | Imagem > 50 MP, cabeçalho ilegível, QR/marcadores não detectados ou código de turma inválido. |
+| `429` | Limite de taxa excedido (`omr`: 6/min por usuário). |
 
 ---
 
-### `GET /api/correcao/{token}`
-Obtém o estado atual da avaliação vinculada a um QR Code previamente escaneado.
-
-**Parâmetros de Rota:**
-* `token`: UUID identificador da `versao_prova`.
-
-#### Resposta (`200 OK` - Avaliação Pendente)
-```json
-{
-  "status": "pendente",
-  "prova": {
-    "titulo": "Avaliação de Matemática - 3º Ano A",
-    "total_itens": 5,
-    "questoes": [
-      {
-        "id": "c1f7b022-7cf2-4d08-a4e9-112233445566",
-        "numero": 1,
-        "enunciado": "Qual o valor da função para x = 4?",
-        "alternativas": [
-          { "id": "alt-01", "letra": "A", "texto": "16" },
-          { "id": "alt-02", "letra": "B", "texto": "32" }
-        ]
-      }
-    ]
-  }
-}
-```
-
----
-
-### `POST /api/correcao/{token}`
-Submissão manual das respostas digitadas pelo aluno no aplicativo.
+### `POST /api/aluno/turma`
+Permite que um aluno sem turma (por exemplo, após ter sido removido de uma turma anterior preservando seu histórico) entre em uma nova turma pelo código de matrícula.
 
 **Payload:**
 ```json
 {
-  "respostas": {
-    "c1f7b022-7cf2-4d08-a4e9-112233445566": "alt-01",
-    "d2a8c133-8df3-5e19-b5f0-223344556677": "alt-04"
+  "codigo": "3ANO-A-2026"
+}
+```
+
+**Resposta (`200 OK`):**
+```json
+{
+  "message": "Você entrou na turma 3º Ano A - Ensino Médio.",
+  "turma": {
+    "id": "turma-uuid-001",
+    "nome": "3º Ano A - Ensino Médio",
+    "matricula": "3ANO-A-2026"
   }
 }
 ```
 
 ---
 
-### `GET /api/aluno/provas`
-Lista o histórico consolidado de todas as avaliações do aluno autenticado.
-
-#### Resposta (`200 OK`)
-```json
-{
-  "total": 3,
-  "avaliacoes": [
-    {
-      "token": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "disciplina": "Física Geral",
-      "data_aplicacao": "2026-10-15",
-      "status": "respondida",
-      "nota": 9.5
-    },
-    {
-      "token": "f4e5d6c7-b8a9-0123-4567-89abcdef0123",
-      "disciplina": "História do Brasil",
-      "data_aplicacao": "2026-10-18",
-      "status": "aguardando_liberacao",
-      "nota": null
-    }
-  ]
-}
-```
+### `DELETE /api/aluno/conta`
+Exclui definitivamente a conta do aluno (em transação atômica), removendo dispositivos de notificação (`notificacao.dispositivo`), registros de `usuario`/`aluno` em cascata e a conta em `auth.users`. Bloqueia com `409` se o usuário também possuir perfil de professor ou administrador.
 
 ---
 
-### `POST /eventos` (Microsserviço Interno de Notificação)
-Endpoint protegido por chave compartilhada (`X-SAGGAZ-SECRET`) consumido pelo Laravel ao liberar resultados.
+### `POST /eventos` (Microsserviço Interno de Push)
+Consumido internamente pelo Laravel na rede Docker (`http://notificacoes:3001/eventos`) ao liberar resultados:
 
 ```http
 POST http://notificacoes:3001/eventos
@@ -274,7 +325,6 @@ X-SAGGAZ-SECRET: <INTERNAL_API_SECRET>
 Content-Type: application/json
 ```
 
-**Payload:**
 ```json
 {
   "evento": "RESULTADOS_LIBERADOS",
@@ -291,25 +341,31 @@ Content-Type: application/json
 
 ---
 
-## 🚀 6. Como Executar a Demonstração Local
+## 🚀 7. Como Executar a Demonstração Local (Motor OMR)
 
-### Pré-requisitos
-* **Docker Desktop** (com backend WSL2 no Windows).
-* **Python 3.11+** com `opencv-python` e `numpy` para teste do leitor OMR.
+O script [demo/omr_engine_demo.py](demo/omr_engine_demo.py) demonstra a validação defensiva de cabeçalho (anti-bomba de descompressão de 50 MP) e o pipeline de retificação de perspectiva em Python:
 
 ```bash
-# 1. Clonar este repositório vitrine
+# 1. Clonar o repositório vitrine
 git clone https://github.com/ArthurMachado1/saggaz-showcase.git
 cd saggaz-showcase
 
-# 2. Executar o teste do motor de Visão Computacional (OMR)
+# 2. Ver opções da CLI (funciona apenas com Python 3.11+ stdlib)
 python demo/omr_engine_demo.py --help
+
+# 3. Rodar demonstração sintética autocontida (testa trava de 50 MP + fiduciais se OpenCV estiver instalado)
+python demo/omr_engine_demo.py --demo
+
+# 4. Testar com uma foto real de cartão-resposta (requer opencv-python e numpy)
+pip install opencv-python numpy
+python demo/omr_engine_demo.py caminho/para/folha.png
 ```
 
 ---
 
-## 👨‍💻 Autor & Direitos
+## 👨‍💻 Equipe, Origem & Direitos
 
-Projeto concebido e desenvolvido no **CEFET-MG (Campus Varginha)**.
-* **Engenharia de Software, Modelagem Relacional & Visão Computacional:** Arthur Machado
+Projeto concebido no **CEFET-MG (Campus Varginha)** e mantido em evolução contínua pós-formatura como produto ativo.
+* **Equipe Ativa:** Arthur Machado, João Vitor e Kalleb.
+* **Foco deste Portfólio (`ArthurMachado1`):** Engenharia de Software Full-Stack (Laravel/Livewire/Filament), Modelagem Relacional & RLS (PostgreSQL/Supabase), Fluxos de Autenticação/Verificação por E-mail, Microsserviço de Push Notifications e Visão Computacional (OMR).
 * **Licença:** [MIT](LICENSE)
